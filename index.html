@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bájitalmester - Keveréses Egyenletek</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #eaeaea;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background-color: #16213e;
+            border: 2px solid #0f3460;
+            border-radius: 15px;
+            padding: 30px 20px;
+            max-width: 400px;
+            margin: 20px auto;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+        }
+        h1 { color: #e94560; margin-top: 0; }
+        p { font-size: 18px; line-height: 1.5; }
+        .highlight { color: #00d2ff; font-weight: bold; }
+        input[type="number"] {
+            font-size: 20px;
+            padding: 10px;
+            width: 100px;
+            text-align: center;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            margin: 20px 0;
+            background-color: #eaeaea;
+        }
+        button {
+            background-color: #e94560;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #d13050; }
+        .result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+        .success { color: #2ecc71; text-shadow: 0 0 10px #2ecc71; }
+        .error { color: #ff4757; }
+        .hint { color: #ffa502; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🧪 Bájitalmester</h1>
+        <p>A felvételi varázslathoz egy <span class="highlight">40%-os</span> koncentrációjú bájitalra van szükséged!</p>
+        <p>Az üstben már rotyog <span class="highlight">60 ml 20%-os</span> sárkánykönny.</p>
+        <p>Hány ml <span class="highlight">70%-os</span> unikornis-esszenciát öntesz hozzá, hogy tökéletes legyen a keverék?</p>
+        
+        <input type="number" id="answer" placeholder="ml">
+        <br>
+        <button onclick="checkAnswer()">Üstbe vele!</button>
+        
+        <div id="message" class="result"></div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            let x = document.getElementById('answer').value;
+            let msg = document.getElementById('message');
+            
+            if(x === "") {
+                msg.innerHTML = "Előbb írj be egy számot!";
+                msg.className = "result error";
+            } else if(x == 40) {
+                msg.innerHTML = "✨ TÖKÉLETES! A bájital elkészült! ✨";
+                msg.className = "result success";
+            } else if (x > 40) {
+                msg.innerHTML = "💥 BUMM! Túl sok esszenciát raktál bele, felrobbant az üst! Számold újra!";
+                msg.className = "result error";
+            } else if (x < 40) {
+                msg.innerHTML = "💧 Túl híg lett! Még egy kis esszencia kelleni fog!";
+                msg.className = "result hint";
+            }
+        }
+    </script>
+
+</body>
+</html>
